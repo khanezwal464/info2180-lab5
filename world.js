@@ -1,19 +1,40 @@
+window.onload = function () {
 
-window.onload = function() {
-    const lookBtn = document.getElementById("lookup");
-    const resultDiv = document.getElementById("result");
+    var lookBtn = document.getElementById("lookup");
+    var lookCitiesBtn = document.getElementById("lookupCities");
+    var resDiv = document.getElementById("result");
 
-    lookBtn.addEventListener("click", function() {
-        const country = document.getElementById("country").value;
+    /* ---------- LOOKUP COUNTRIES ---------- */
+    lookBtn.addEventListener("click", function () {
+        var country = document.getElementById("country").value;
 
-        fetch(`world.php?country=${encodeURIComponent(country)}`)
-            .then(response => response.text())
-            .then(data => {
-                resultDiv.innerHTML = data;
+        fetch("world.php?country=" + encodeURIComponent(country))
+            .then(function (response) {
+                return response.text();
             })
-            .catch(error => {
-                resultDiv.innerHTML = "Error! Unable to fetch data. Please try again.";
-                console.error("Error:", error);
+            .then(function (data) {
+                resDiv.innerHTML = data;
+            })
+            .catch(function (error) {
+                resDiv.innerHTML = "Error! Unable to fetch data. Please try again.";
+                console.error(error);
+            });
+    });
+
+    /* ---------- LOOKUP CITIES ---------- */
+    lookCitiesBtn.addEventListener("click", function () {
+        var country = document.getElementById("country").value;
+
+        fetch("world.php?country=" + encodeURIComponent(country) + "&lookup=cities")
+            .then(function (response) {
+                return response.text();
+            })
+            .then(function (data) {
+                resDiv.innerHTML = data;
+            })
+            .catch(function (error) {
+                resDiv.innerHTML = "Error! Unable to find city at the moment. Please try again.";
+                console.error(error);
             });
     });
 };
