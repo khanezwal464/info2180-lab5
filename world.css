@@ -85,11 +85,11 @@ button:hover {
 
 /* Secondary button (Lookup Cities) */
 button.secondary {
-    background-color: #5B1166;
+    background-color: #3D2225;
 }
 
 button.secondary:hover {
-    background-color: #7a1c86;
+    background-color: #5A3337;
 }
 
 /* ---------- RESULTS SECTION ---------- */
